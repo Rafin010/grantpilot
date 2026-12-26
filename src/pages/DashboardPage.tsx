@@ -108,12 +108,12 @@ export const DashboardPage: React.FC = () => {
       {/* Judge Tour Strip */}
       <GlassCard className="p-4 sm:p-5 border-teal-brand/25 bg-teal-tint/60">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 text-sm font-semibold text-teal-brand">
               <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Judge tour: complete the core workflow in under 3 minutes</span>
             </div>
-            <p className="text-xs sm:text-sm text-ink-muted">
+            <p className="text-xs sm:text-sm text-ink-muted break-words">
               1. Open the health grant call &rarr; 2. Click <strong>Extract requirements</strong> &rarr; 3. Open <strong>Proposal Studio</strong>, generate draft, approve sections, mark Ready &amp; record submission.
             </p>
           </div>
@@ -154,16 +154,20 @@ export const DashboardPage: React.FC = () => {
           <p className="text-xs text-ink-muted mt-1">Active submission dates</p>
         </GlassCard>
 
-        <GlassCard className="p-4 sm:p-5 flex items-center justify-between gap-2">
-          <div>
-            <span className="text-ink-muted text-xs font-medium">Avg readiness</span>
-            <p className="text-2xl sm:text-3xl font-bold text-ink mt-2 tabular">
-              {metrics.avgReadiness}%
-            </p>
-            <p className="text-xs text-ink-muted mt-1">Across active bids</p>
+        <GlassCard className="p-4 sm:p-5">
+          <div className="flex items-center justify-between text-ink-muted text-xs font-medium">
+            <span>Avg readiness</span>
           </div>
-          <div className="hidden sm:block">
-            <ReadinessRing score={metrics.avgReadiness} size={64} strokeWidth={6} />
+          <div className="flex items-center justify-between gap-2 mt-2">
+            <div>
+              <p className="text-2xl sm:text-3xl font-bold text-ink tabular">
+                {metrics.avgReadiness}%
+              </p>
+              <p className="text-xs text-ink-muted mt-1">Across active bids</p>
+            </div>
+            <div className="hidden sm:block">
+              <ReadinessRing score={metrics.avgReadiness} size={56} strokeWidth={6} />
+            </div>
           </div>
         </GlassCard>
 
@@ -182,8 +186,8 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Pipeline by Currency + State Breakdown */}
-      <div className="grid lg:grid-cols-12 gap-4">
-        <GlassCard className="lg:col-span-5 p-5 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+        <GlassCard className="lg:col-span-5 p-4 sm:p-5 space-y-4 min-w-0 overflow-hidden">
           <h2 className="text-base font-semibold text-ink">Active pipeline value by currency</h2>
           <div className="space-y-3">
             {(['USD', 'EUR', 'BDT'] as Currency[])
@@ -205,7 +209,7 @@ export const DashboardPage: React.FC = () => {
           </p>
         </GlassCard>
 
-        <GlassCard className="lg:col-span-7 p-5 space-y-4">
+        <GlassCard className="lg:col-span-7 p-4 sm:p-5 space-y-4 min-w-0 overflow-hidden">
           <h2 className="text-base font-semibold text-ink">Opportunities by state</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {(['NEW', 'ANALYZING', 'DRAFTING', 'IN_REVIEW', 'READY', 'SUBMITTED', 'WON', 'LOST', 'WITHDRAWN'] as OpportunityState[]).map(
@@ -229,32 +233,32 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Active Opportunities + Urgent Tasks */}
-      <div className="grid lg:grid-cols-12 gap-4">
-        <GlassCard className="lg:col-span-7 p-5 space-y-4">
-          <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
+        <GlassCard className="lg:col-span-7 p-4 sm:p-5 space-y-4 min-w-0 overflow-hidden">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-semibold text-ink">Active opportunities</h2>
-            <Link to="/app/inbox" className="text-xs font-medium text-teal-brand hover:underline">
+            <Link to="/app/inbox" className="text-xs font-medium text-teal-brand hover:underline shrink-0">
               View all
             </Link>
           </div>
-          <div className="space-y-3">
+          <div className="space-y-3 min-w-0">
             {metrics.active.map((opp) => {
               const r = computeReadiness(opp);
               return (
                 <Link
                   key={opp.id}
                   to={`/app/opportunities/${opp.id}`}
-                  className="block rounded-[12px] border border-ink/10 bg-white/80 hover:bg-white p-3.5 transition-colors"
+                  className="block w-full min-w-0 overflow-hidden rounded-[12px] border border-ink/10 bg-white/80 hover:bg-white p-3.5 transition-colors"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5 mb-1">
                         <OpportunityStateBadge state={opp.state} />
                         <Badge tone="neutral">{opp.type}</Badge>
                         <FitBadge verdict={opp.fit.verdict} score={opp.fit.score} />
                       </div>
-                      <p className="text-sm font-semibold text-ink truncate">{opp.title}</p>
-                      <p className="text-xs text-ink-muted truncate">
+                      <p className="text-sm font-semibold text-ink break-words sm:truncate">{opp.title}</p>
+                      <p className="text-xs text-ink-muted break-words sm:truncate">
                         {opp.funder} · {formatBudgetRange(opp.budgetMin, opp.budgetMax, opp.currency)}
                       </p>
                     </div>
@@ -271,7 +275,7 @@ export const DashboardPage: React.FC = () => {
           </div>
         </GlassCard>
 
-        <GlassCard className="lg:col-span-5 p-5 space-y-4">
+        <GlassCard className="lg:col-span-5 p-4 sm:p-5 space-y-4 min-w-0 overflow-hidden">
           <h2 className="text-base font-semibold text-ink">Urgent mandatory tasks</h2>
           {metrics.urgentTasks.length === 0 ? (
             <div className="py-6 text-center text-sm text-ink-muted flex flex-col items-center gap-2">
@@ -279,28 +283,32 @@ export const DashboardPage: React.FC = () => {
               <span>All open mandatory tasks are complete.</span>
             </div>
           ) : (
-            <ul className="space-y-2.5">
+            <ul className="space-y-2.5 min-w-0">
               {metrics.urgentTasks.map((t) => (
                 <li
                   key={t.item.id}
-                  className="rounded-[10px] border border-ink/10 bg-white/80 p-3 flex items-start gap-2.5"
+                  className="rounded-[10px] border border-ink/10 bg-white/80 p-3 flex flex-col sm:flex-row sm:items-start gap-2 min-w-0 overflow-hidden"
                 >
-                  <AlertTriangle
-                    className={`h-4 w-4 shrink-0 mt-0.5 ${
-                      t.item.fromGap ? 'text-status-danger' : 'text-status-warn'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <Link
-                      to={`/app/opportunities/${t.oppId}`}
-                      className="text-sm font-medium text-ink hover:text-teal-brand line-clamp-2"
-                    >
-                      {t.item.title}
-                    </Link>
-                    <p className="text-xs text-ink-muted mt-0.5 truncate">{t.oppTitle}</p>
+                  <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                    <AlertTriangle
+                      className={`h-4 w-4 shrink-0 mt-0.5 ${
+                        t.item.fromGap ? 'text-status-danger' : 'text-status-warn'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <Link
+                        to={`/app/opportunities/${t.oppId}`}
+                        className="text-sm font-medium text-ink hover:text-teal-brand break-words line-clamp-2"
+                      >
+                        {t.item.title}
+                      </Link>
+                      <p className="text-xs text-ink-muted mt-0.5 truncate">{t.oppTitle}</p>
+                    </div>
                   </div>
-                  <DeadlineChip isoDate={t.deadline} />
+                  <div className="pl-6 sm:pl-0 shrink-0">
+                    <DeadlineChip isoDate={t.deadline} />
+                  </div>
                 </li>
               ))}
             </ul>

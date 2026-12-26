@@ -101,10 +101,16 @@ export const ProposalStudioPage: React.FC = () => {
   const handleFillPlaceholder = (e: React.FormEvent) => {
     e.preventDefault();
     if (!placeholderModal || !placeholderValue.trim()) return;
-    const updated = placeholderModal.paragraph.text.replace(
-      placeholderModal.token,
-      placeholderValue.trim()
-    );
+    let cleanValue = placeholderValue.trim();
+    const tokenIndex = placeholderModal.paragraph.text.indexOf(placeholderModal.token);
+    const charAfter =
+      tokenIndex >= 0
+        ? placeholderModal.paragraph.text[tokenIndex + placeholderModal.token.length]
+        : '';
+    if (charAfter === '.' && cleanValue.endsWith('.')) {
+      cleanValue = cleanValue.slice(0, -1);
+    }
+    const updated = placeholderModal.paragraph.text.replace(placeholderModal.token, cleanValue);
     updateParagraph(opp.id, placeholderModal.sectionId, placeholderModal.paragraph.id, updated);
     setPlaceholderModal(null);
     setPlaceholderValue('');
@@ -197,20 +203,22 @@ export const ProposalStudioPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Button
-              onClick={() => generateDraft(opp.id)}
-              disabled={!permissions.canGenerateDraft}
-              title={
-                permissions.canGenerateDraft
-                  ? 'Generate draft sections in funder order'
-                  : 'Switch role to Proposal Lead or Writer to generate draft'
-              }
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              {sortedSections.length > 0 ? 'Regenerate draft' : 'Generate draft'}
-            </Button>
-          </div>
+          {sortedSections.length > 0 && (
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Button
+                onClick={() => generateDraft(opp.id)}
+                disabled={!permissions.canGenerateDraft}
+                title={
+                  permissions.canGenerateDraft
+                    ? 'Regenerate draft sections in funder order'
+                    : 'Switch role to Proposal Lead or Writer to generate draft'
+                }
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Regenerate draft
+              </Button>
+            </div>
+          )}
         </GlassCard>
 
         {sortedSections.length === 0 ? (

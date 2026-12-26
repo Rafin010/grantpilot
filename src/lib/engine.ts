@@ -698,7 +698,10 @@ export function computeReadiness(opp: Opportunity): ReadinessReport {
 
   let placeholdersScore = 0;
   if (opp.sections.length > 0) {
-    placeholdersScore = Math.max(0, 20 - unfilledPlaceholdersCount * 7);
+    placeholdersScore =
+      unfilledPlaceholdersCount === 0
+        ? 20
+        : Math.max(2, 20 - unfilledPlaceholdersCount * 4);
   }
 
   const approvedSections = mandatorySections.filter((s) => s.state === 'APPROVED');
