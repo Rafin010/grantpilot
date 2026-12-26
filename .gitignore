@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.*
+.vercel
+.agents
+.claude
+skills-lock.json
+*.log
+.DS_Store
+Thumbs.db

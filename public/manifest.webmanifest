@@ -1,0 +1,17 @@
+{
+  "name": "GrantPilot — AI Grant & RFP Response Automation",
+  "short_name": "GrantPilot",
+  "description": "From tender notice to winning proposal, in hours not weeks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F3EE",
+  "theme_color": "#0F5C54",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
