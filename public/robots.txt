@@ -1,3 +1,12 @@
 User-agent: *
 Allow: /
+Allow: /demo-user
+Allow: /features
+Allow: /docs
+Allow: /privacy
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /pricing.md
+Disallow: /app/
+
 Sitemap: https://grantpilot-app-five.vercel.app/sitemap.xml

@@ -17,19 +17,60 @@ import type {
   ToastMessage,
 } from '../../types/grantpilot';
 
-export function PageMeta({ title, description }: { title: string; description?: string }) {
+const SITE_ORIGIN = 'https://grantpilot-app-five.vercel.app';
+
+export function PageMeta({
+  title,
+  description,
+  canonicalPath,
+  robots,
+}: {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  robots?: string;
+}) {
   useEffect(() => {
     document.title = title;
-    if (description) {
-      let tag = document.querySelector('meta[name="description"]');
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute('name', 'description');
-        document.head.appendChild(tag);
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
       }
-      tag.setAttribute('content', description);
+      el.setAttribute('content', content);
+    };
+
+    const isAppRoute = window.location.pathname.startsWith('/app');
+    const resolvedRobots =
+      robots ?? (isAppRoute ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1');
+
+    const fullUrl = canonicalPath
+      ? `${SITE_ORIGIN}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`
+      : `${SITE_ORIGIN}${window.location.pathname}`;
+
+    setMeta('meta[name="robots"]', 'name', 'robots', resolvedRobots);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', fullUrl);
+    setMeta('meta[name="twitter:url"]', 'name', 'twitter:url', fullUrl);
+
+    if (description) {
+      setMeta('meta[name="description"]', 'name', 'description', description);
+      setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+      setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
     }
-  }, [title, description]);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', fullUrl);
+  }, [title, description, canonicalPath, robots]);
   return null;
 }
 

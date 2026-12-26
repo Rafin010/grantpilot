@@ -9,6 +9,7 @@ export const DocsPage: React.FC = () => {
       <PageMeta
         title="How GrantPilot Works — Docs & Safety Boundary"
         description="State machine rules, readiness score formula, rule-based fallback transparency, and safety boundary."
+        canonicalPath="/docs"
       />
 
       <article className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
@@ -69,6 +70,42 @@ export const DocsPage: React.FC = () => {
           <p className="text-sm text-ink-muted leading-relaxed">
             The seeded organization (ShasthyaTech Foundation), teammates, funder notices, budgets, and past WON/LOST proposals are <strong>SIMULATED</strong>. All UI actions — filtering, extraction, gap tasks, editing, placeholder replacement, approvals, state validation, JSON/Markdown/Print exports, and persistence — are genuinely <strong>Implemented</strong> in React + TypeScript with localStorage.
           </p>
+        </GlassCard>
+
+        <GlassCard className="p-6 space-y-4">
+          <h2 className="text-lg font-semibold text-ink">Frequently asked questions</h2>
+          <dl className="space-y-4 text-sm leading-relaxed">
+            <div>
+              <dt className="font-semibold text-ink">Does GrantPilot submit proposals automatically?</dt>
+              <dd className="text-ink-muted mt-1">
+                No. GrantPilot drafts, checks compliance, and enforces Reviewer approval gates. A human always submits externally and records the date and reference number manually.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">Does the live demo require an account or login?</dt>
+              <dd className="text-ink-muted mt-1">
+                No. Open <Link to="/demo-user" className="text-teal-brand hover:underline">/demo-user</Link> to launch the full workspace immediately with zero login or password.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">Is the extraction powered by an external AI model?</dt>
+              <dd className="text-ink-muted mt-1">
+                No live external LLM API key is connected in this public browser demo. Requirement extraction, fit evaluation, and drafting use a deterministic rule-based fallback labelled &ldquo;Rule-based fallback - not AI-generated.&rdquo;
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">Does editing the Answer Library change already-approved sections?</dt>
+              <dd className="text-ink-muted mt-1">
+                No. Inserting an approved answer saves a versioned snapshot inside the proposal section, so future library edits never alter previously approved text.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-ink">Where is my demo progress stored?</dt>
+              <dd className="text-ink-muted mt-1">
+                All edits persist locally in your browser&apos;s <code className="text-xs bg-canvas px-1.5 py-0.5 rounded">localStorage</code>. You can restore the original seeded dataset anytime from Governance &rarr; Reset demo data.
+              </dd>
+            </div>
+          </dl>
           <div className="pt-2">
             <Link to="/demo-user">
               <Button>Launch live demo</Button>

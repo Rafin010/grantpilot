@@ -12,6 +12,7 @@ export const DemoEntryPage: React.FC = () => {
       <PageMeta
         title="Enter Live Demo — GrantPilot"
         description="One-click access to the GrantPilot demo workspace. No login or password required."
+        canonicalPath="/demo-user"
       />
 
       <section className="max-w-xl mx-auto px-4 sm:px-6 py-12 sm:py-16">

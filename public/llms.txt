@@ -1,0 +1,24 @@
+# GrantPilot
+
+> From tender notice to winning proposal, in hours not weeks.
+
+GrantPilot is a grant, RFP, and tender response workflow web application for NGOs, startups, and IT services teams worldwide. It ingests notice text, extracts compliance requirements with exact verbatim source quotes, evaluates eligibility fit against the organization's profile, drafts structured proposals with paragraph-level source labels and missing-fact placeholders, enforces human Reviewer approval gates, computes deterministic readiness scores, and tracks submissions through a strict state machine.
+
+## Important Disclosures
+- **Safety boundary:** GrantPilot drafts and checks. It never submits proposals externally, never invents organization facts, and requires a human Reviewer to approve mandatory sections before marking an opportunity READY.
+- **AI transparency:** No external LLM API key is connected in the public browser demo. Requirement extraction, fit evaluation, and drafting use a deterministic rule-based fallback labelled "Rule-based fallback - not AI-generated." in the UI.
+- **Demo data:** The pre-seeded organization (ShasthyaTech Foundation), teammates, funder notices, budgets, and WON/LOST outcomes are SIMULATED and stored locally in browser `localStorage`.
+- **Business model (hypothesis, not traction):** Planned per-organization subscription with seats plus usage pricing for high-volume bid teams. No active billing or existing revenue is claimed.
+
+## Public Pages
+- [Home](https://grantpilot-app-five.vercel.app/): Product overview, 3-step workflow, safety boundary, and live demo entry.
+- [Live Demo Entry](https://grantpilot-app-five.vercel.app/demo-user): One-click entry to the working workspace with no login or password.
+- [Verified Features Ledger](https://grantpilot-app-five.vercel.app/features): Numbered list of 26 features honestly categorized as Implemented (20), Simulated (1), or Planned (5).
+- [Documentation & Safety Boundary](https://grantpilot-app-five.vercel.app/docs): State machines, 100-point readiness score formula, FAQ, and fallback disclosure.
+- [Privacy & Data Note](https://grantpilot-app-five.vercel.app/privacy): Plain-language disclosure of browser-only localStorage persistence.
+
+## Machine-Readable Context
+- [Full Reference](https://grantpilot-app-five.vercel.app/llms-full.txt): Complete documentation, state machines, readiness formula, and feature matrix in plain Markdown.
+- [Pricing Hypothesis](https://grantpilot-app-five.vercel.app/pricing.md): Planned pricing structure clearly marked as hypothesis.
+- [XML Sitemap](https://grantpilot-app-five.vercel.app/sitemap.xml): Public indexable URLs.
+- [Source Code (Public GitHub)](https://github.com/Rafin010/grantpilot): React + TypeScript + Vite frontend and Cloudflare Workers (Hono + D1) backend source (`backend/`).

@@ -70,6 +70,20 @@ export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children
             <Link to="/demo-user" className="hover:text-teal-brand underline-offset-4 hover:underline">
               Live demo
             </Link>
+            <a href="/llms.txt" className="hover:text-teal-brand underline-offset-4 hover:underline">
+              llms.txt
+            </a>
+            <a href="/sitemap.xml" className="hover:text-teal-brand underline-offset-4 hover:underline">
+              Sitemap
+            </a>
+            <a
+              href="https://github.com/Rafin010/grantpilot"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-teal-brand underline-offset-4 hover:underline"
+            >
+              GitHub
+            </a>
           </nav>
         </div>
       </footer>

@@ -19,6 +19,7 @@ import { ROLE_LABELS } from '../../lib/stateMachine';
 import { useGrantStore } from '../../store/useGrantStore';
 import type { Role } from '../../types/grantpilot';
 import { ToastContainer } from '../ui/Primitives';
+import { useEffect } from 'react';
 
 const PRIMARY_NAV = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -38,6 +39,15 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
     useGrantStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute('content', 'noindex, nofollow');
+    return () => {
+      const r = document.querySelector('meta[name="robots"]');
+      if (r) r.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1');
+    };
+  }, []);
 
   const openSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -203,6 +203,7 @@ export const FeaturesPage: React.FC = () => {
       <PageMeta
         title="Verified Features — GrantPilot"
         description="Honest, numbered feature matrix distinguishing Implemented, Simulated, and Planned capabilities."
+        canonicalPath="/features"
       />
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">

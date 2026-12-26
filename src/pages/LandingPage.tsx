@@ -17,6 +17,7 @@ export const LandingPage: React.FC = () => {
       <PageMeta
         title="GrantPilot — From tender notice to winning proposal, in hours not weeks"
         description="Turn grant calls, RFPs, and tenders into evidence-linked compliance checklists, draft proposals, and reviewed submissions."
+        canonicalPath="/"
       />
 
       {/* Hero — fits above the fold cleanly on phone and desktop */}

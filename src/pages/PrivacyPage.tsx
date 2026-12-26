@@ -8,6 +8,7 @@ export const PrivacyPage: React.FC = () => {
       <PageMeta
         title="Privacy & Data Note — GrantPilot"
         description="Plain-language explanation of how GrantPilot handles data in this public browser demo."
+        canonicalPath="/privacy"
       />
 
       <article className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-5">

@@ -1,0 +1,51 @@
+# GrantPilot — Complete Reference for Search & AI Systems
+
+Last updated: 2026-12-26
+Live URL: https://grantpilot-app-five.vercel.app
+Repository: https://github.com/Rafin010/grantpilot (PUBLIC)
+Tagline: From tender notice to winning proposal, in hours not weeks.
+
+## What GrantPilot Is
+GrantPilot is a proposal intelligence and compliance workflow platform for organizations responding to grants, RFPs, and tenders. It is designed for:
+- Proposal leads at NGOs applying to international grants (for example, Ayesha at a health-technology NGO in Dhaka).
+- Bid managers at IT services firms answering government and enterprise RFPs (for example, Daniel).
+- Independent reviewers who approve mandatory sections before any external submission.
+
+## Core 3-Minute Workflow (Notice to Submission-Ready)
+1. **Opportunity Inbox (`/app/inbox`):** Simulated notices (grant call, RFP with 2 eligibility gaps, urgent tender closing in 3 days, plus past WON/LOST outcomes) or user-pasted raw notice text.
+2. **Extract Requirements (`/app/opportunities/:id`):** One click parses eligibility criteria, required documents, formatting rules, budget limits, evaluation weights, deadlines, and proposal section outlines. Every item quotes the exact verbatim line from the source document; ambiguous items are flagged "Needs human review".
+3. **Eligibility Fit Score:** Compares extracted eligibility criteria against the Organization Profile (`yearsOperating`, `registrationNumbers`, `auditedYears`, `certifications`, `policies`, `sectors`, `pastProjects`). Returns ELIGIBLE, PARTIALLY_ELIGIBLE (with named gaps convertible into mandatory tasks), or NOT_ELIGIBLE.
+4. **Proposal Studio (`/app/opportunities/:id/studio`):** Generates sections in the funder's own outline order using Organization Profile values, versioned Answer Library snapshots, and rule-based draft templates. Every paragraph labels its source. Missing facts appear as highlighted `[NEEDED: ...]` placeholders and are never silently invented.
+5. **Live Readiness Score (0–100, computed in code):**
+   - Mandatory checklist completion: 30 points
+   - Required documents verified: 20 points
+   - Cleared placeholders (0 open = 20 pts; proportional deduction per open placeholder, floor 2 while sections exist): 20 points
+   - Mandatory sections approved by Reviewer: 20 points
+   - Deadline buffer (overdue = 0, <=3 days = 4, <=7 days = 7, >7 days = 10): 10 points
+6. **Collaboration & RBAC:** Four roles (`PROPOSAL_LEAD`, `WRITER`, `REVIEWER`, `VIEWER`). Only `REVIEWER` may approve sections or request changes. `VIEWER` is strictly read-only.
+7. **State Machine Enforcement:**
+   - Opportunity: `NEW -> ANALYZING -> DRAFTING -> IN_REVIEW -> READY -> SUBMITTED -> WON | LOST`. `WITHDRAWN` allowed before `SUBMITTED`.
+   - Section: `DRAFT -> IN_REVIEW -> APPROVED`, or `CHANGES_REQUESTED -> DRAFT`.
+   - READY gate invariants: all mandatory checklist items done, all mandatory sections approved, and zero unfilled placeholders. Rejected transitions log an audit event.
+8. **Human Submission Recording & Export:** Proposal Lead records submission date, reference number, and notes manually. Export options: clean Print/PDF view and Markdown (`.md`) download. Full workspace JSON export and demo reset live in `/app/governance`.
+
+## Safety Boundary & AI Transparency
+- GrantPilot never submits proposals externally.
+- GrantPilot never invents organization facts, figures, registrations, or certifications.
+- In the public browser demo, no live external LLM API key is attached. Automated extraction, fit evaluation, and draft generation execute through a single deterministic rule-based gateway (`src/lib/engine.ts`) and display `"Rule-based fallback - not AI-generated."`.
+
+## Frequently Asked Questions
+- **Does GrantPilot require login or signup to try?** No. Open `/demo-user` or `/app` directly with zero login wall.
+- **Does GrantPilot submit grant applications automatically?** No. Submission is always recorded manually by a human after external portal submission.
+- **Are the pre-loaded opportunities real?** No. All seeded organizations, notices, budgets, and past WON/LOST proposals are clearly labelled SIMULATED.
+- **Does editing the Answer Library alter already-approved proposal sections?** No. Inserting an answer stores a versioned snapshot inside the proposal section.
+- **Where is demo data stored?** Exclusively in your browser's `localStorage`. Reset anytime from `/app/governance`.
+- **What is the status of the Cloudflare Workers + D1 backend?** The Hono TypeScript API and SQLite D1 schema exist and pass type-checking in `backend/`, and the frontend includes `src/lib/api.ts` for `VITE_API_URL`, but live cloud deployment is marked Planned pending `wrangler login`.
+
+## Feature Status Summary (`/features`)
+- **Implemented (20):** One-click demo entry, live Dashboard metrics, Opportunity Inbox with filters/search, add opportunity from pasted text, rule-based requirement extraction with source quotes, Eligibility Fit Score with gap-to-task, Proposal Studio draft generation with source labels, inline placeholder replacement, word count tracking, live Readiness Score & blockers, section collaboration & Reviewer approval gate, strict state machines with READY invariants, manual submission recording, clean Print/PDF & Markdown export, reusable Answer Library with immutable snapshots, Organization Profile editor, Calendar & Deadlines with overdue flags, deterministic Analytics, Governance RBAC/audit log/JSON export/reset, browser localStorage persistence.
+- **Simulated (1):** Seeded opportunities, organization profile (ShasthyaTech Foundation), teammates, and past WON/LOST outcomes.
+- **Planned (5):** Live external LLM extraction & drafting, binary PDF/DOCX upload & OCR parsing, multi-user cloud database/auth/email alerts, Cloudflare Workers + D1 live cloud deployment (code authored in `backend/`), and direct external funder portal submission (excluded by safety boundary).
+
+## Pricing Hypothesis
+See https://grantpilot-app-five.vercel.app/pricing.md — planned model only, not active billing or revenue.

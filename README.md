@@ -8,6 +8,10 @@ GrantPilot helps NGOs, startups, and IT services teams turn grant calls, RFPs, a
 - **Live Demo (Vercel):** https://grantpilot-app-five.vercel.app
 - **Public GitHub Repo:** https://github.com/Rafin010/grantpilot
 - **Verified Features Page:** https://grantpilot-app-five.vercel.app/features
+- **LLM Summary (`llms.txt`):** https://grantpilot-app-five.vercel.app/llms.txt
+- **Full AI Reference (`llms-full.txt`):** https://grantpilot-app-five.vercel.app/llms-full.txt
+- **Pricing Hypothesis (`pricing.md`):** https://grantpilot-app-five.vercel.app/pricing.md
+- **XML Sitemap:** https://grantpilot-app-five.vercel.app/sitemap.xml
 
 ## Architecture
 - **Frontend (`/src`):** React 18 + TypeScript + Vite + Tailwind CSS + React Router + Lucide Icons. Deployed on Vercel with SPA route rewrites (`vercel.json`).
