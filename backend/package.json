@@ -1,0 +1,21 @@
+{
+  "name": "grantpilot-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:schema:local": "wrangler d1 execute grantpilot-db --local --file=./schema.sql",
+    "db:schema:remote": "wrangler d1 execute grantpilot-db --remote --file=./schema.sql"
+  },
+  "dependencies": {
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "typescript": "^5.6.3",
+    "wrangler": "^3.99.0"
+  }
+}

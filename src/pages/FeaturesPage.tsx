@@ -178,6 +178,12 @@ const FEATURES: FeatureRow[] = [
     status: 'Planned',
   },
   {
+    name: 'Cloudflare Workers + D1 REST backend deployment',
+    description: 'Hono TypeScript API and SQLite D1 schema are authored in backend/, ready to deploy via Wrangler. Live cloud deployment is pending Cloudflare CLI sign-in (wrangler login) on the host machine; frontend currently runs cleanly on the seeded localStorage fallback.',
+    where: 'backend/src/index.ts & backend/schema.sql',
+    status: 'Planned',
+  },
+  {
     name: 'Direct external funder portal submission',
     description: 'Excluded by the GrantPilot safety boundary — humans always review, approve, and submit externally.',
     where: 'Excluded by design',

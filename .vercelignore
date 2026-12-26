@@ -1,5 +1,6 @@
 .agents
 .claude
+backend
 skills-lock.json
 node_modules
 dist
